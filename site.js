@@ -148,7 +148,7 @@ addEventListener('pedido',e=>{const n=e.detail;$$('.ped').forEach(s=>s.textConte
     escritorio:['Escritório',{site:'Áreas de atuação, equipe e contato',loja:'Venda de cursos, consultas ou planos',sistema:'Clientes, prazos e documentos'}],
     festa:['Festas e eventos',{site:'Fotos dos trabalhos e pedido de orçamento por data',loja:'Kits e itens para reservar on-line',sistema:'Datas, contratos e itens reservados'}],
     outro:['Outro ramo',{}]};
-  const FAZ={site:['Site','Página rápida no celular, com WhatsApp e Google'],loja:['Loja on-line','Catálogo, pagamento, entrega e estoque'],marca:['Marca','Logo, cores, fonte e modelos de post'],video:['Vídeo','Vídeo do espaço, do produto e da equipe'],anuncio:['Anúncio','Campanha no Google e no Instagram para a região'],sistema:['Sistema','Controle feito para a sua rotina']};
+  const FAZ={site:['Site','Página rápida no celular, com WhatsApp e Google'],loja:['Loja on-line','Catálogo, pagamento, entrega e estoque'],anuncio:['Tráfego pago','Campanha no Google, no Instagram e no Facebook na região do negócio'],marca:['Marca','Logo, cores, fonte e modelos de post'],video:['Vídeo','Vídeo do espaço, do produto e da equipe'],sistema:['Sistema','Controle feito para a sua rotina']};
   const TEM={insta:'Instagram',logo:'Logo',site:'Site',fotos:'Fotos boas',nada:'Nada ainda'};
   const PRAZO={ja:'O quanto antes',mes:'Neste mês',calma:'Sem pressa'};
   const r={1:'',2:new Set(),3:new Set(),4:''},lista={1:RAMO,2:FAZ,3:TEM,4:PRAZO},nome=(i,k)=>Array.isArray(lista[i][k])?lista[i][k][0]:lista[i][k];
@@ -162,7 +162,7 @@ addEventListener('pedido',e=>{const n=e.detail;$$('.ped').forEach(s=>s.textConte
   function resumo(){
     $('#lista').replaceChildren(...[...r[2]].map(k=>{const l=document.createElement('li'),b=document.createElement('b');b.textContent=FAZ[k][0];l.append(b,oque(k));return l}));
     let d='',add='';const q=r[2],t=r[3];
-    if(q.has('anuncio')&&!q.has('site')&&!q.has('loja')&&!t.has('site')){d='Anúncio sem site perde gente: a pessoa clica e não tem onde ver preço, foto e endereço.';add='site'}
+    if(q.has('anuncio')&&!q.has('site')&&!q.has('loja')&&!t.has('site')){d='Tráfego pago sem site perde gente: a pessoa clica e não tem onde ver preço, foto e endereço.';add='site'}
     else if((q.has('site')||q.has('loja'))&&!t.has('logo')&&!q.has('marca')){d='Você ainda não tem logo. Fazer a marca junto deixa tudo com a mesma cara.';add='marca'}
     else if((q.has('site')||q.has('loja'))&&!t.has('fotos')&&!q.has('video')){d='Fotos e vídeo de verdade ajudam a vender. Dá para fazer junto.';add='video'}
     const cx=$('#dica');cx.replaceChildren();if(add){cx.append(d);const b=document.createElement('button');b.type='button';b.textContent='Incluir '+FAZ[add][0].toLowerCase()+' no pedido';b.onclick=()=>{r[2].add(add);marcar();abrir(5);$('#rt').focus({preventScroll:true})};cx.append(b)}
