@@ -83,7 +83,7 @@ const note=(()=>{const sec=$('.nota'),mesa=$('.mesa'),cv=$('canvas',mesa),cx=cv.
     if(pr){const r=suave(faixa(p,.62,.97));for(const k in telas){const im=telas[k].firstElementChild,s=im.offsetHeight-telas[k].offsetHeight;if(s>0)im.style.transform=`translate3d(0,${-r*s*(k==='f'?.62:1)}px,0)`}}}})();
 
 /* ---------- rolagem ---------- */
-const VICIOS=['Foto escura no perfil','“Me chama que eu passo o preço”','Cardápio em PDF torto','Link que não abre','Logo esticada','Endereço errado no mapa','Site que não cabe no celular','Agenda no papel de pão','Viver só de indicação','Deixar para o mês que vem'];
+const VICIOS=['Fotos sem qualidade','Demora na resposta','Preços desatualizados','Links que não abrem','Marca sem padrão','Endereço errado no mapa','Site ruim no celular','Agenda no papel','Depender só de indicação','Deixar para depois'];
 const PASSOS=[["Conversa", "Você conta do negócio. A gente pergunta bastante."], ["Prévia", "Você vê como fica antes de fechar."], ["Combinado", "Valor e prazo por escrito, sem letra miúda."], ["Material", "A gente junta fotos, textos e tudo o que você já tem."], ["Ajuste", "Texto, foto e cor até ficar com a sua cara."], ["No ar", "Publicado, testado no celular e com o WhatsApp funcionando."], ["Ano inteiro", "Mudou o preço ou o horário? É só chamar."]];
 const secs=$$('[data-h]').map(el=>({el,h:el.dataset.h.split(',').map(Number),claro:'claro' in el.dataset}));
 const topo=$('header'),hora=$('.hora'),fio=$('.fio'),abre=$('.abre'),falta=$('.falta'),fog=$('.noite .fundo'),quadro=$('.quadro'),trilho=$('.trilho'),servs=$$('.serv'),imgs=$$('.foto img'),abas=$$('.lista button'),
@@ -148,7 +148,7 @@ addEventListener('pedido',e=>{const n=e.detail;$$('.ped').forEach(s=>s.textConte
     escritorio:['Escritório',{site:'Áreas de atuação, equipe e contato',loja:'Venda de cursos, consultas ou planos',sistema:'Clientes, prazos e documentos'}],
     festa:['Festas e eventos',{site:'Fotos dos trabalhos e pedido de orçamento por data',loja:'Kits e itens para reservar on-line',sistema:'Datas, contratos e itens reservados'}],
     outro:['Outro ramo',{}]};
-  const FAZ={site:['Site','Página rápida no celular, com WhatsApp e Google'],loja:['Loja on-line','Catálogo, pagamento, entrega e estoque'],anuncio:['Tráfego pago','Campanha no Google, no Instagram e no Facebook na região do negócio'],marca:['Marca','Logo, cores, fonte e modelos de post'],video:['Vídeo','Vídeo do espaço, do produto e da equipe'],sistema:['Sistema','Controle feito para a sua rotina']};
+  const FAZ={marca:['Marca','Logo, cores, tipografia e modelos para redes sociais'],site:['Site','Página rápida no celular, com WhatsApp e Google'],loja:['Loja on-line','Catálogo, pagamento, entrega e estoque'],anuncio:['Tráfego pago','Campanha no Google, no Instagram e no Facebook na região do negócio'],video:['Vídeo','Vídeo do espaço, do produto e da equipe'],sistema:['Sistema','Controle feito para a sua rotina']};
   const TEM={insta:'Instagram',logo:'Logo',site:'Site',fotos:'Fotos boas',nada:'Nada ainda'};
   const PRAZO={ja:'O quanto antes',mes:'Neste mês',calma:'Sem pressa'};
   const r={1:'',2:new Set(),3:new Set(),4:''},lista={1:RAMO,2:FAZ,3:TEM,4:PRAZO},nome=(i,k)=>Array.isArray(lista[i][k])?lista[i][k][0]:lista[i][k];
