@@ -86,7 +86,7 @@ const note=(()=>{const sec=$('.nota'),mesa=$('.mesa'),cv=$('canvas',mesa),cx=cv.
 const VICIOS=['Foto escura no perfil','“Me chama que eu passo o preço”','Cardápio em PDF torto','Link que não abre','Logo esticada','Endereço errado no mapa','Site que não cabe no celular','Agenda no papel de pão','Viver só de indicação','Deixar para o mês que vem'];
 const PASSOS=[["Conversa", "Você conta do negócio. A gente pergunta bastante."], ["Prévia", "Você vê como fica antes de fechar."], ["Combinado", "Valor e prazo por escrito, sem letra miúda."], ["Material", "A gente junta fotos, textos e tudo o que você já tem."], ["Ajuste", "Texto, foto e cor até ficar com a sua cara."], ["No ar", "Publicado, testado no celular e com o WhatsApp funcionando."], ["Ano inteiro", "Mudou o preço ou o horário? É só chamar."]];
 const secs=$$('[data-h]').map(el=>({el,h:el.dataset.h.split(',').map(Number),claro:'claro' in el.dataset}));
-const topo=$('header'),hora=$('.hora'),fio=$('.fio'),abre=$('.abre'),fog=$('.noite .fundo'),quadro=$('.quadro'),trilho=$('.trilho'),servs=$$('.serv'),imgs=$$('.foto img'),abas=$$('.lista button'),
+const topo=$('header'),hora=$('.hora'),fio=$('.fio'),abre=$('.abre'),falta=$('.falta'),fog=$('.noite .fundo'),quadro=$('.quadro'),trilho=$('.trilho'),servs=$$('.serv'),imgs=$$('.foto img'),abas=$$('.lista button'),
   num=$('.num'),dez=$('.dez'),vicio=$('.vicio'),taca=$('.taca'),virada=$('.virada'),masc=$('.mascara'),feliz=$('.feliz'),praia=$('.virada .fundo'),clarao=$('.clarao'),
   onda=$('.ondas .fundo'),pn=$('.passo .n'),ph=$('.passo h3'),pp=$('.q-passo'),conchas=$$('.conchas i'),barra=$('.barra');
 let G=[],pos=scrollY,alvo=pos,nAtual=-1,oAtual=-1,aba=-1,larg=0,anda=false;
@@ -102,7 +102,7 @@ function pinta(){
   barra.classList.toggle('some',pos<vh*.25||pos>G[6].top-vh*.6);
   const manso=calmo.matches;
   // 21h
-  let p=prog(0);if(p<1.6){fog.style.transform=`scale(${1.02+p*(manso?0:.22)})`;abre.style.transform=`translateY(${-p*vh*.55}px)`;abre.style.opacity=1-faixa(p,.35,.95)}
+  let p=prog(0);if(p<1.6){fog.style.transform=`scale(${1.02+p*(manso?0:.22)})`;abre.style.transform=`translateY(${-p*vh*.55}px)`;abre.style.opacity=1-faixa(p,.35,.95);falta.style.opacity=1-faixa(p,.12,.4)}
   // placa
   p=prog(1);if(p>-.6&&p<1.5){const e=suave(faixa(p,-.12,.62)),z0=manso?1.12:cel.matches?1.55:1.42;quadro.style.transform=`scale(${z0-(z0-1)*e})`;placa(p)}
   // serviços
